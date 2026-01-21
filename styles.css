@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #ffd6e8;
+  color: #333;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 40px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.screen.active {
+  display: block;
+}
+
+h1, h2 {
+  color: #b3005e;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #ff8fb1;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.player-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+#vinyl {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+}
+
+.spin {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.text {
+  max-width: 400px;
+  text-align: left;
+}
+
+.controls {
+  margin-top: 20px;
+}
+
+/* corazones */
+#hearts span {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  animation: fall 6s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}

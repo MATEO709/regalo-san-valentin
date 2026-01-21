@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 🤍</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f8b6cc;
+  overflow:hidden;
+}
+
+section{
+  display:none;
+  height:100vh;
+  padding:30px;
+  box-sizing:border-box;
+  text-align:center;
+}
+
+.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff5c8a;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#vinyl{
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  animation:spin 4s linear infinite;
+  margin-bottom:20px;
+}
+
+.paused{
+  animation-play-state:paused;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+#text{
+  background:rgba(255,255,255,0.85);
+  padding:20px;
+  border-radius:15px;
+  max-width:90%;
+  max-height:45vh;
+  overflow-y:auto;
+  white-space:pre-wrap;
+}
+
+.controls button{
+  margin:5px;
+}
+
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="cover" class="active">
+<p>
+Holap, vas a escuchar 40 canciones.<br>
+Un montón, re molesto tanta canción, pero estas canciones me recuerdan a ti.<br>
+Sé que no pueda que sea de tus géneros que escuchas normalmente,<br>
+pero espero te guste.<br><br>
+
+Al final hay una pequeña sorpresa, ni tanto,<br>
+pero espero que llegues al final,<br>
+ya que costó un montón hacerlo.<br><br>
+
+Espero y disfrutes este regalo 🤍
+</p>
+<button id="start">Empezar 💗</button>
+</section>
+
+<section id="player">
+<img src="img/vinilo.png" id="vinyl">
+<div id="text"></div>
+
+<div class="controls">
+<button id="pause">Pausar</button>
+<button id="next">Siguiente</button>
+</div>
+</section>
+
+<section id="end">
+<p>
+Pues 40 canciones esta poquito la verdad pero dice todo lo q tenia que decirte y se q una vez te dije para hacer una playlist en conjunto y pues se q no ha pasado todavía así q si gustas sino no problem quiero tener una playlist contigo se q algunas canciones se q no soy de mi género principal pero las escucharía para poder entenderte cada vez más y conocer cada cosa sobre ti y con esto es el fin de este regalo envíame un mensaje para recibir tu segundo regalo ya lo mencione en algún texto de alguna canción y más o menos sabrás q es así q espero tu mensaje
+</p>
+</section>
+
+<audio id="audio"></audio>
+
+<script>
+const textos = [
+`La primera canción 
+Prácticamente me tienes pensado te todo el día que honestamente me gusta esa sensación re molesto el chavon pero lo digo enserió es lo más bonito se que puedes decir q no te conozco y q luego cambien de opinión pero lo dudo me haces sentir tan bien que quiero pasar aunque sea un segundo contigo`,
+
+`La segunda canción 
+Pues que te diré para mi sos chica hermosa se q no te he visto pero no tengo miedo a decírtelo para mi vale más el tiempo q hemos hablado y me conformo el hablar contigo  y creo q eso importaría más q el físico o cualquier otra cosa se que también gustar a alguien viene de que me parezcas atractiva pero prefiero enamorarme te ti por como eres y no por otra cosa`,
+
+`Tercera canción 
+Probablemente re rara la mezcla de tanta canción que todas sean full románticas pero pero esta es mi forma de hacer algo bonito y que se q puede sonar tonto y algo estúpido pero de apoquito me has gustado un poquito más cada vez aunque no hablamos todos los días me preocupa saber si estas bien o no ns como demostrar otra forma de mostrar afecto y espero q no te moleste`,
+
+`Cuarta canción 
+Pasamos a una canción que me gusta porq dice q prácticamente soy como un perro de la calle que sigue a la persona que le dio afecto medio raro ese pensar pero puede q sea así y ojalá algún día verte`,
+
+`Quinta canción 
+Honestamente desde q me hicieron daño no quise volver a creer en el amor pero tu me hiciste sentir algo tan lindo pueda que yo sea estúpidamente estúpido confundiendo todo y que me lastime yo mismo pero siento q no hay nadie como tu q me de esas ganas de mejorar cada vez pueda q si existan otras personas pero yo te elijo a ti puedo perder todos menos a ti`,
+
+`Sexta canción 
+Con decirte q no se inglés y q solo se decir hello y no problem estamos mal pero se q esta canción es re bonita y me gusta bastante y pues confieso que toy loquito pero mal talvez un psicólogo me ayude a saber q me pasa pero me encanta saber q toy loco por una chica q vale toda la pena para perder la cordura`,
+
+`Séptima canción 
+De nuevo una canción en español  pero realmente si quiero que pase algo bonito contigo y tratarte como te mereces se q suena ambiguo pero ns mucho de la materia pero tratarte como una princesa porq mereces q todo lo bueno  haría lo q fuera por verte feliz y pues como quiero que todo salga bien no me importa el tiempo que tome enamorarte porq vales tanto pero para q te des una idea cuenta todas las estrellas y sumale una más`,
+
+`Octava canción 
+Una de mis bandas favoritas con canciones q no tendría mucho q explicar dice todo lo que yo quiera decirte no hay mucho texto porq enserió lo dice todo`,
+
+`Novena canción 
+Dio mio me doy cuenta que mis gustos musicales son puro romance pero mal pero se q no somos nada todavía pero enserió q suerte tuve en conocerte eres un milagro una en millón y no quiero perder a alguien así`,
+
+`Décima canción 
+Pues es verdad soy perfectamente imperfecto pero como te dije dice todo lo q quiero decirte porq tu eres mi mejor y peor día del mes tu sos todo lo bueno que ha pasado solo lo de fumar es mentira eso si no hago`,
+
+`Onceava canción 
+Eres alguien increíble que quiero cuidar todo el tiempo esq todo es diferente cada vez q hablo contigo me encanta la sensación cada vez q me llega un mensaje tuyo es el momento más bonito de mi día es más que pensarte todo el día`,
+
+`Doceava canción 
+Pues si tenes a alguien que no te quiere siempre está canción ns q tiene q ver pero hay ciertas parte q que es verdad unq en el mundo hay varias mujeres hermosas pero no para nada no hay nada más hermoso que tu yo sigo loco por amarte quererte y besarte`,
+
+`Treciava canción 
+Ns como se escriba la canción número 13 pero muy bonita la canción y especialmente la parte que dice espejito espejito quién es la que tiene esos ojitos tan bonitos y a mi parecer solos tienes tu son tan bonitos que me quiero perder en ellos`,
+
+`Catorceava canción 
+Digamos q ns ya escribir las cantidades de las canciones luz como el nombre de la canción eso es lo que genera cada vez q pienso en ti pase de ver blanco y negro a ver a full color cuando llegaste tu todo ha sido mejor ns q paso para que piense así pero cuando te conocí no pensé que llegara hacer tanta cosa por ti`,
+
+`Quinceava canción 
+Tuve prácticamente la suerte de que la niña más bonita me haya prestado atención por un momento pensé q sería ignorado como siempre así q mala mía si malinterpreto todo`,
+
+`Diecisava canción 
+Juanes y yatra sacaron esta canción super bonita porq como su nombre lo dice para mi sos muy bonita no te he visto como he dicho pero no me importa si sos alta bajita gortidita o flaquita no me interesa lo único q me interesa es tu forma de ser hay la probabilidad de q si nos vemos siento q yo si no te llegaría a gustar o quien sabe pero apuesto todo al negro de q pase lo q dije`,
+
+`Canción 17
+ ya no se como escribir para q continúe la no se nada o se muy poco de ti pero y prácticamente sin ortografía quiero aprender a quererte y la canción dice las cosas q necesito quiero estar ahí para ti y ver como se cumplen tus sueños`,
+
+`Canción 18 
+Causa perdida q soy pero ns q no me voy a perdóname por no intentar se q no lo suelo decir pero si no llego a nada me iré feliz por haber hecho todo lo posible por enamorarte  será mala suerte quién sabe o pueda q no haya hecho más así q lo intentaré hasta q no pueda más`,
+
+`Canción  19 
+Te preguntaras porq hago esto pues como te dije te mereces cosas bonitas y esto esta hecho desde cero en buscar las canciones q me recuerdan a ti y re cansado todo lo q voy a tener q programar pero no me importa quiero q tengas algo bonito este día y como la canción q esta sonando en este momento de un día a otro me volví tu mega fan y sos mi persona favorita`,
+
+`Canción 20
+Talvez me tome un tiempo porq probablemente mi horario de sueño se afecte por esto pero incluso no acabo el dibujo pero para el momento de que recibas esto ya estará listo solo yo q hablo di estuviera loco 
+Y pues q prácticamente me siento vacío cuando me faltas tu o cuando no hablamos y ns que será de ti`,
+
+`Canción 21 
+Esta canción cada vez que hablo contigo parece mágico algo tan increíble pueda q solo lo sienta yo porq re intenso y molesto q soy pero enserió todo lo a me ha pasado contigo parece tan irreal`,
+
+`Canción 22
+La canción de fondo te preguntaras que tiene que ver pues como quisiera que tu corazón venga con sustitutos así sabría q hacer para enamorarte y ns si es bueno lo q yo siento no quiero cagar lo que ya esta pero aveces quiero arriesgarlo todo por ti pero tengo miedo de q se joda todo`,
+
+`Canción 23
+Juanes ayudándome a decir lo q siento porq ya me quede sin ideas pero el carreando este tiempo hasta para ya tener palabras para la siguiente canción así q te dejo con Juanes`,
+
+`Canción 24
+Mi artista favorito en todo el mundo saco esta canción tan bonita porq yo si pusiera a prueba si apagas la luz se q a ciegas te puedo encontrar y pues como hoy 14 de febrero para mi todos los días son esta fecha cada vez q hablamos`,
+
+`Canción 25 
+Alfin otra canción en inglés jajajaj pero en si para mi sos una diosa tanto q ya debería hacer un altar para rezarte todos los días`,
+
+`Canción 26 
+Joder la mejor canción en el mundo del cine para mi y esta llena de verdad porq no hay nada q no haría por ti pueda q este mal pero esta canción sale en una película de Spider-man y yo lo amo con toda mi vida y que mejor canción pa dedicarte`,
+
+`Canción 27 
+Creeo q no estoy mal y si toy mal perdóname pero creo q dijiste q te gustaba esta banda si toy mal perdóname pero si creo q era asi porq lo busque para escuchar algo de q te gusta ayy na no me acuerdo toy mallll con tanta cosa así q esperare q no me equivoque`,
+
+`Canción 28 
+Ya casi 30 canciones re desocupado q era espero q te esté gustando esto la verdad y pues la canción de fondo pues ya sabes lo q siento pero como quisiera verte y hacer de todo contigo para q me gustes cada vez más re molesto pedir tanto pero asi muestro mi forma de querer y ojalá algún día quieras y no te moleste mi forma de querer`,
+
+`Canción  29 
+En pocas solo se q es una canción muy triste de una serie q tiene muy buenas canciones y q prácticamente me recuerda a ti cuando ns nada de ti y q si ya no llegamos a hablar te llevare conmigo todo el tiempo se q sería feo esa sensación pero no quiero ser una molestia con el tiempo y ojalá nunca te vayas o no por este tiempo`,
+
+`Canción 30 
+Fua llevo una hora escribiendo esto esta valiendo cada segundo hacerlo y como la canción de fondo dice algunas cosas q quiero pero algunas no pero quiero conocerte de aquí hasta más allá tanto para saber que hacer y q no hacer`,
+
+`Canción 31 
+Es para que sepas cualquier cosa de mi y si te llaga a pasar algo q me cuentes para poderte ayudar pirq me importas mucho y cuando las cosas no la pasan bien todo va a ser mejor y si hay algo q pueda hacer dímelo nomas`,
+
+`Canción 32 
+Literalmente tienes una carita tan bonita esa canción dice todo lo bella q eres y todo lo q me gusta de ti y q ojalá algún día pudiera verlas de frente y q me gusten más`,
+
+`Canción 33 
+Ns q decir para esta canción más q es verdad q te llevaste todo lo malo  quiero ser alguien q siempre este para ti pero no como un amigo me esforzaré por ti para tener una oportunidad sin forzar nada y si llego a ser una molestia me lo dices y no te molestare más`,
+
+`Canción 34 
+Pues dicen q esta canción es super triste pero no lo creo se q mi inglés no es el mejor pero si no toy mal hay frases super lindas y pues todo lo lindo me recuerda a ti pueda q este mal no lo sé pero esperare q no`,
+
+`Canción 35 
+Pues honestamente ns q dice pero solo se q le diste color a mi vida desde que te conocí y como quiero q siga siendo haci por mucho tiempo`,
+
+`Canción 36 
+Creo q dice lo más principal que yo te veo como una estrella y q como tu no hay nadie más que prefiero perderme contigo porq sosbtan linda q pueda q no seas de aquí y te buscaria de aquí hasta donde estés`,
+
+`Canción 37
+Pues en verdad tu me gusta tanto q no me aburriría de ti sino lo contrario me enamoraría porq sos la mejor persona que e conocido es tan puro el sentimiento q no te cambiaría por otra persona`,
+
+`Canción 38 
+Pues lo que siento por ti va desde lo más profundo de la tierra hasta el infinito del cielo no mucho más que el universo`,
+
+`Canción 39 
+Para mi sos como una obra maestra por eso esta canción  ya q dice mona lisa y se capaz no hay mucho sentido pero a mi sos la obra más bella q puede haber existido`,
+
+`Canción 40 
+Pues es verdad q pienso en ti todo el tiempo y dice las cosas más importantes y q por más cosa q haga siempre pienso en ti y si antes no servía para nada ahora sirvo pa quererte y pueda solo sea yo con mi tonto pensar`
+];
+
+let index = 0;
+const audio = document.getElementById("audio");
+const vinyl = document.getElementById("vinyl");
+
+function cargar(){
+  audio.src = `canciones/cancion${index+1}.mp3`;
+  document.getElementById("text").innerText = textos[index];
+  audio.play();
+  vinyl.classList.remove("paused");
+}
+
+document.getElementById("start").onclick = ()=>{
+  document.getElementById("cover").classList.remove("active");
+  document.getElementById("player").classList.add("active");
+  cargar();
+};
+
+document.getElementById("pause").onclick = ()=>{
+  if(audio.paused){
+    audio.play();
+    vinyl.classList.remove("paused");
+  }else{
+    audio.pause();
+    vinyl.classList.add("paused");
+  }
+};
+
+document.getElementById("next").onclick = siguiente;
+audio.onended = siguiente;
+
+function siguiente(){
+  index++;
+  if(index < textos.length){
+    cargar();
+  }else{
+    document.getElementById("player").classList.remove("active");
+    document.getElementById("end").classList.add("active");
+  }
+}
+
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.className="heart";
+  h.innerText="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
